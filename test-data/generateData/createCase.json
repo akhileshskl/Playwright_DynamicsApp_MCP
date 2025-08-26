@@ -4,14 +4,6 @@
   },
   "Query": [
     {
-      "caseTitle": "AutoCase_POENVM",
-      "caseNumber": "CAS-01177-P7W4Q1"
-    },
-    {
-      "caseTitle": "AutoCase_HJUOID",
-      "caseNumber": "CAS-01179-Z5S5F6"
-    },
-    {
       "caseTitle": "AutoCase_KCLFHM",
       "caseNumber": "CAS-01181-W3M5J5"
     },
@@ -20,8 +12,20 @@
       "caseNumber": "CAS-01182-N6P6X4"
     },
     {
-      "caseTitle": "AutoCase_YGJJRS",
-      "caseNumber": "CAS-01186-J8J2W6"
+      "caseTitle": "AutoCase_UIIOIZ",
+      "caseNumber": "CAS-01189-K5V5Y1"
+    },
+    {
+      "caseTitle": "AutoCase_QSMVRZ",
+      "caseNumber": "CAS-01195-X1N4L9"
+    },
+    {
+      "caseTitle": "AutoCase_EPPSBU",
+      "caseNumber": "CAS-01196-W9G7N9"
+    },
+    {
+      "caseTitle": "AutoCase_ATBNLE",
+      "caseNumber": "CAS-01202-M7G6L7"
     }
   ]
 }

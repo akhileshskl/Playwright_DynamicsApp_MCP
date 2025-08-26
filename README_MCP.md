@@ -4,6 +4,75 @@
 
 **Playwright-MCP** combines Playwright's automation capabilities with AI-powered test generation through the Model Context Protocol. This integration allows you to generate intelligent test scripts using AI prompts and execute them with Playwright's robust testing framework.
 
+## MCP Server Setup in VS Code
+
+### Configure MCP Server
+
+Playwright MCP requires setting up a Model Context Protocol server in VS Code:
+
+```sh
+# For Windows PowerShell (with proper escaping)
+code --add-mcp '{\"name\":\"playwright\",\"command\":\"npx\",\"args\":[\"@playwright/mcp@latest\"]}'
+
+# For Windows CMD
+code --add-mcp "{\"name\":\"playwright\",\"command\":\"npx\",\"args\":[\"@playwright/mcp@latest\"]}"
+
+# For bash/zsh (Linux/Mac)
+code --add-mcp '{"name":"playwright","command":"npx","args":["@playwright/mcp@latest"]}'
+```
+
+After running the command:
+1. Restart VS Code
+2. The MCP server will be configured and available in the MCP Servers section
+
+### Verify MCP Server Setup
+
+#### Check via VS Code UI:
+1. In VS Code, click on the MCP Servers icon in the sidebar (looks like a network icon)
+2. You should see "playwright" listed under MCP SERVERS section
+3. If not visible, restart VS Code or try the installation command again
+
+#### Check via Built-in Tools:
+1. Open Command Palette (Ctrl+Shift+P)
+2. Type "Configure Tools" and select it
+3. In the "Select tools that are available to chat" dialog, verify that "playwright mcp" is listed in the Built-In section
+4. Make sure it's checked to enable the tool
+
+#### Check via Terminal:
+```sh
+# Verify the Node.js process running for MCP
+Get-Process node -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -eq "node" }
+
+# Check configuration in VS Code settings
+code --list-extensions --show-versions | findstr playwright
+```
+
+### Troubleshooting MCP Server
+
+If the MCP server is not appearing or functioning correctly:
+
+1. **Reset MCP Configuration:**
+   ```sh
+   # Remove existing MCP configuration
+   code --remove-mcp playwright
+   
+   # Add it back
+   code --add-mcp '{\"name\":\"playwright\",\"command\":\"npx\",\"args\":[\"@playwright/mcp@latest\"]}'
+   ```
+
+2. **Check VS Code Configuration:**
+   - Open VS Code settings (Ctrl+,)
+   - Search for "mcp"
+   - Verify MCP settings are correctly configured
+
+3. **Check MCP Tool in Chat:**
+   - Open VS Code Command Palette (Ctrl+Shift+P)
+   - Type "Chat: Configure Tools"
+   - Ensure "playwright mcp" is checked in the Built-In section
+
+4. **Restart VS Code:**
+   - Sometimes a complete restart is needed after configuration changes
+
 ---
 
 ## 🚀 Playwright-MCP Setup
@@ -13,6 +82,7 @@
 - [Node.js](https://nodejs.org/) (v22.13.1 recommended)
 - [VS Code](https://code.visualstudio.com/) with **GitHub Copilot extension**
 - Active **GitHub Copilot subscription** or AI assistant access
+- [Playwright MCP](https://playwright.dev/docs/mcp) extension configured in VS Code
 - Dynamics 365 test environment access
 
 ### Step 1: Install Playwright with MCP Support
@@ -25,6 +95,20 @@ npm install dotenv winston allure-playwright
 
 # Install Playwright browsers
 npx playwright install chromium
+
+# Install Playwright MCP
+npm install -D @playwright/mcp
+```
+
+#### Verifying MCP Installation
+Check if Playwright MCP is properly installed:
+
+```sh
+# Check installed version
+npm list @playwright/mcp
+
+# Check if MCP is available in node_modules
+ls node_modules/@playwright/mcp
 ```
 
 ### Step 2: Configure Playwright for MCP
@@ -310,6 +394,32 @@ Please analyze the current MCP test structure and help me understand:
 Then suggest enhancements for our specific Dynamics 365 environment.
 ```
 
+### Using VS Code MCP Server with Playwright
+
+Once you've configured the MCP Server in VS Code, you can leverage its capabilities directly:
+
+#### **Accessing MCP Server in VS Code:**
+1. Open VS Code sidebar and locate the **MCP Servers** icon (network/connections icon)
+2. Click to expand the panel and verify "playwright" is listed
+3. Right-click on the server to see available options:
+   - Start server
+   - Stop server 
+   - View logs
+   - Configure settings
+
+#### **Using MCP in Chat:**
+1. Open VS Code Chat (Ctrl+Shift+I)
+2. Configure Tools by clicking the gear icon or use Configure Tools command
+3. Ensure "playwright mcp" is selected in the Built-In section
+4. Now you can directly use MCP capabilities in your chat
+
+```
+# Example chat command using Playwright MCP
+/playwright navigate to https://myapp.dynamics.com
+/playwright fill [aria-label="Username"] with "test@example.com"
+/playwright click "Login"
+```
+
 ### Copilot Chat Best Practices for MCP
 
 #### **✅ Effective Prompting:**
@@ -323,6 +433,9 @@ Then suggest enhancements for our specific Dynamics 365 environment.
 
 # Good: Clear requirements with context
 @workspace /explain "How does the current MCP authentication work in global-setup.ts?"
+
+# Good: Using MCP directly in chat
+/playwright click "Save"
 ```
 
 #### **❌ Ineffective Prompting:**
@@ -393,6 +506,12 @@ npm run test:mcp:headed
 
 # 4. Generate and view reports
 npm run test:mcp:allure
+
+# 5. Check MCP server status
+Get-Process node -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -eq "node" } | Format-Table Id, ProcessName, CPU, StartTime
+
+# 6. Check if MCP server is listening on ports
+netstat -ano | findstr :3000
 ```
 
 ### Next Steps

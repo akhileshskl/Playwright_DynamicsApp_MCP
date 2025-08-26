@@ -5,3 +5,6 @@ env.test/.env
 playwright-report/
 package-lock.json/
 test-results/
+MCP/.env-mcp
+MCP/artifacts/
+MCP/storage-state/

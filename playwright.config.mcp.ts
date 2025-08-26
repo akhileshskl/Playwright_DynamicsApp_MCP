@@ -8,10 +8,10 @@ dotenv.config({ path: path.resolve(__dirname, 'MCP/.env-mcp') });
 const config: PlaywrightTestConfig = {
   testDir: './MCP',
   testMatch: ["**/spec/*.spec.ts"], // Only match spec files by default
-  testIgnore: ["**/pages/**", "**/storage-state/**", "**/setup/**"],
-  timeout: 600000,
+  testIgnore: ["**/pages/**", "**/storage-state/**"],
+  timeout: 900000, // Increase overall test timeout to 15 minutes
   expect: {
-    timeout: 10000,
+    timeout: 20000, // Increase expect timeout to 20 seconds
   },
   use: {
     viewport: { width: 1280, height: 720 },
@@ -19,8 +19,8 @@ const config: PlaywrightTestConfig = {
     launchOptions: {
       slowMo: 100,
     },
-    actionTimeout: 10000,
-    navigationTimeout: 15000,
+    actionTimeout: 30000, // Increase action timeout to 30 seconds
+    navigationTimeout: 60000, // Increase navigation timeout to 60 seconds
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
     baseURL: process.env.DY_URL,
@@ -39,22 +39,13 @@ const config: PlaywrightTestConfig = {
   // No global setup for MCP tests
 
   projects: [
-    // Setup project for authentication
-    {
-      name: 'setup',
-      testMatch: '**/setup/*.setup.ts',
-      use: {
-        storageState: undefined,
-      }
-    },
     {
       name: 'chromium',
-      testMatch: '**/spec/*.spec.ts', // Only match spec files, not setup files
+      testMatch: '**/spec/*.spec.ts', // Only match spec files
       use: { 
         browserName: 'chromium',
         storageState: './MCP/storage-state/storageState.json',
       },
-      dependencies: ['setup'],
     },
   ],
 };

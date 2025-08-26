@@ -2194,12 +2194,25 @@ export class CasePage {
     // Close any popups first
     await this.closePopupsAndSuggestions();
     
-    // Look for Resolve Case button
+    // Look for Resolve Case button with enhanced selectors
     const resolveCaseSelectors = [
       'button:has-text("Resolve Case")',
       '[aria-label*="Resolve Case"]',
       '[data-id*="resolve"]',
-      'button[title*="Resolve"]'
+      'button[title*="Resolve"]',
+      // Add more selectors for the Resolve Case button
+      'button:has-text("Resolve")',
+      '[data-id="incident|NoRelationship|Form|Mscrm.Form.incident.ResolveDialog"]',
+      '[command="msdyn.ResolveIncident"]',
+      '[aria-label="Resolve"]',
+      '[title="Resolve"]',
+      // Try to find button in the command bar
+      '[role="menubar"] button:has-text("Resolve")',
+      '[role="menubar"] [aria-label*="Resolve"]',
+      '[role="toolbar"] button:has-text("Resolve")',
+      // Try with case-insensitive approach
+      'button:has-text(/resolve case/i)',
+      'button:has-text(/resolve/i)'
     ];
     
     let resolveClicked = false;
