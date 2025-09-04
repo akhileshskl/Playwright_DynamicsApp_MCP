@@ -1,10 +1,11 @@
 node_modules/
 allure-results/
 allure-report/
-env.test/.env
+env.test/
 playwright-report/
-package-lock.json/
+package-lock.json
 test-results/
-MCP/.env-mcp
 MCP/artifacts/
 MCP/storage-state/
+artifacts/
+storage-state.json

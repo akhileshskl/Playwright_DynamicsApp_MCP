@@ -10,6 +10,7 @@ const config: PlaywrightTestConfig = {
   testMatch: ["**/spec/*.spec.ts"], // Only match spec files by default
   testIgnore: ["**/pages/**", "**/storage-state/**"],
   timeout: 900000, // Increase overall test timeout to 15 minutes
+  // No global setup - using direct authentication
   expect: {
     timeout: 20000, // Increase expect timeout to 20 seconds
   },
@@ -26,6 +27,7 @@ const config: PlaywrightTestConfig = {
     baseURL: process.env.DY_URL,
     ignoreHTTPSErrors: true,
     video: 'retain-on-failure',
+    storageState: path.resolve(__dirname, 'storage-state/storageState.json'), // Use the saved authentication state
   },
   outputDir: "artifacts",
   fullyParallel: true,

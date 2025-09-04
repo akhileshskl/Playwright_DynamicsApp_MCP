@@ -5,7 +5,7 @@ test.use({
 });
 
 test('test', async ({ page }) => {
-  await page.goto('https://org6d780a22.crm.dynamics.com/main.aspx?forceUCI=1&pagetype=apps');
+  await page.goto('');
   await page.locator('iframe[title="AppLandingPage"]').contentFrame().getByRole('link', { name: 'Customer Service Hub A' }).click();
   await page.getByText('Cases', { exact: true }).click();
   await page.getByRole('link', { name: 'AutoCase_GEDFYH' }).click();

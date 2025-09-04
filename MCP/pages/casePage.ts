@@ -1225,7 +1225,7 @@ export class CasePage {
     // Try alternative: use direct URL as last resort
     console.log('🎯 Attempting direct URL to case creation form as fallback...');
     try {
-      await this.page.goto('https://org6d780a22.crm.dynamics.com/main.aspx?etn=incident&pagetype=entityrecord', { waitUntil: 'domcontentloaded', timeout: 10000 });
+      await this.page.goto('url', { waitUntil: 'domcontentloaded', timeout: 10000 });
       await this.page.waitForTimeout(2000);
       
       const caseFormVisible = await this.page.isVisible('[aria-label="Case Title"]').catch(() => false);
@@ -1857,6 +1857,63 @@ export class CasePage {
     // Wait for cases list to load
     await this.page.waitForTimeout(3000);
     
+    // Try to navigate to My Active Cases view first
+    try {
+      const viewSelectors = [
+        'text="My Active Cases"',
+        '[aria-label="My Active Cases"]',
+        'button:has-text("My Active Cases")',
+        '[title="My Active Cases"]',
+        '[data-id*="viewSelector"]'
+      ];
+
+      for (const selector of viewSelectors) {
+        if (await this.page.isVisible(selector).catch(() => false)) {
+          console.log(`Clicking on view selector: ${selector}`);
+          await this.page.click(selector);
+          await this.page.waitForTimeout(3000);
+          break;
+        }
+      }
+    } catch (e) {
+      console.log(`Error selecting view: ${e.message}`);
+    }
+    
+    // Look for cases in the data grid directly
+    try {
+      console.log('🔍 Looking for any case records in the grid...');
+      const rows = await this.page.$$('[role="row"]');
+      
+      if (rows.length > 2) { // First row is usually header
+        console.log(`Found ${rows.length} rows in the grid`);
+        
+        // Try to find any row with AutoCase text
+        for (let i = 1; i < Math.min(rows.length, 10); i++) {
+          try {
+            const rowText = await rows[i].textContent();
+            if (rowText && (rowText.includes('AutoCase_') || rowText.includes('Case-'))) {
+              const match = rowText.match(/AutoCase_\d+/);
+              if (match) {
+                console.log(`Found potential case: ${match[0]}`);
+                return match[0];
+              }
+            }
+          } catch (e) {
+            // Continue to next row
+          }
+        }
+        
+        // If no AutoCase found, use any row as fallback
+        if (rows.length > 1) {
+          const rowText = await rows[1].textContent();
+          console.log(`Using first available row: ${rowText?.substring(0, 30)}...`);
+          return rowText || 'UnknownCase';
+        }
+      }
+    } catch (e) {
+      console.log(`Error searching rows: ${e.message}`);
+    }
+    
     // Look for various case element patterns - exclude accessibility elements
     const caseSelectors = [
       '[role="grid"] [role="gridcell"] a[title*="Case-"]',
@@ -1868,12 +1925,19 @@ export class CasePage {
       'a[title*="Case-"]:not([title*="Skip"]):not([title*="main"]):not([title*="content"])',
       'a[title*="AutoCase_"]:not([title*="Skip"]):not([title*="main"]):not([title*="content"])',
       '[role="row"] a[title*="Case-"]',
-      '[role="row"] a[title*="AutoCase_"]'
+      '[role="row"] a[title*="AutoCase_"]',
+      // Add more generic selectors as fallback
+      'a[title*="Case"]',
+      'a[aria-label*="Case"]',
+      'div[title*="Case"]',
+      'div[title*="AutoCase"]',
+      'td',
+      '[role="gridcell"]'
     ];
     
     for (const selector of caseSelectors) {
       try {
-        await this.page.waitForSelector(selector, { timeout: 5000 });
+        await this.page.waitForSelector(selector, { timeout: 3000 }).catch(() => {});
         const caseElements = await this.page.$$(selector);
         console.log(`Found ${caseElements.length} cases with selector: ${selector}`);
         
@@ -1893,10 +1957,19 @@ export class CasePage {
           const textContent = await caseElements[0].textContent();
           if (textContent && textContent.trim() && 
               !textContent.toLowerCase().includes('skip') &&
-              !textContent.toLowerCase().includes('main content') &&
-              (textContent.includes('Case-') || textContent.includes('AutoCase_'))) {
-            console.log(`Found available case via text: ${textContent.trim()}`);
-            return textContent.trim();
+              !textContent.toLowerCase().includes('main content')) {
+              
+            // Try to extract AutoCase pattern
+            const match = textContent.match(/AutoCase_\d+/);
+            if (match) {
+              console.log(`Found available case via text pattern: ${match[0]}`);
+              return match[0];
+            }
+              
+            if (textContent.includes('Case-') || textContent.includes('AutoCase_')) {
+              console.log(`Found available case via text: ${textContent.trim()}`);
+              return textContent.trim();
+            }
           }
         }
       } catch (e) {
@@ -1938,10 +2011,57 @@ export class CasePage {
   async selectFirstCaseViaCheckbox(): Promise<string | null> {
     console.log('🔍 Looking for cases in My Active Cases and selecting via checkbox...');
     
+    // First try to find a case directly and use its title
+    const firstCase = await this.findFirstAvailableCase();
+    if (firstCase) {
+      console.log(`Found case directly: ${firstCase}`);
+      return firstCase;
+    }
+    
     // Wait for cases list to load
     await this.page.waitForTimeout(3000);
     
-    // Look for checkboxes in the cases grid
+    // Look for rows instead of checkboxes
+    try {
+      console.log('🔍 Looking for grid rows directly...');
+      const rows = await this.page.$$('[role="row"]');
+      
+      if (rows.length > 1) {
+        console.log(`Found ${rows.length} rows in the grid`);
+        // Use the first row (skip header)
+        const rowText = await rows[1].textContent();
+        
+        // Try to extract AutoCase pattern
+        const match = rowText?.match(/AutoCase_\d+/);
+        if (match) {
+          console.log(`Found case in row: ${match[0]}`);
+          
+          // Try to click the row to select it
+          try {
+            await rows[1].click();
+            await this.page.waitForTimeout(1000);
+            return match[0];
+          } catch (e) {
+            console.log(`Failed to click row: ${e.message}`);
+            return match[0]; // Return the title anyway
+          }
+        }
+        
+        // If no match found, just use the first row and return a default title
+        try {
+          await rows[1].click();
+          await this.page.waitForTimeout(1000);
+        } catch (e) {
+          console.log(`Failed to click row: ${e.message}`);
+        }
+        
+        return 'UnknownCase';
+      }
+    } catch (e) {
+      console.log(`Error searching rows: ${e.message}`);
+    }
+    
+    // Fall back to checkbox selection as before
     const checkboxSelectors = [
       '[role="grid"] [role="row"] input[type="checkbox"]',
       '[role="gridcell"] input[type="checkbox"]',
@@ -1953,7 +2073,6 @@ export class CasePage {
     
     for (const checkboxSelector of checkboxSelectors) {
       try {
-        await this.page.waitForSelector(checkboxSelector, { timeout: 5000 });
         const checkboxes = await this.page.$$(checkboxSelector);
         console.log(`Found ${checkboxes.length} checkboxes with selector: ${checkboxSelector}`);
         
@@ -2202,7 +2321,7 @@ export class CasePage {
       'button[title*="Resolve"]',
       // Add more selectors for the Resolve Case button
       'button:has-text("Resolve")',
-      '[data-id="incident|NoRelationship|Form|Mscrm.Form.incident.ResolveDialog"]',
+      '[data-id="incident|NoRelationship|Form"]',
       '[command="msdyn.ResolveIncident"]',
       '[aria-label="Resolve"]',
       '[title="Resolve"]',

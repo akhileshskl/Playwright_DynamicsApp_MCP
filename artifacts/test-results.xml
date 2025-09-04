@@ -1,72 +1,438 @@
-<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="375.848514">
-<testsuite name="suites\demoTest\createNewCases.spec.ts" timestamp="2025-08-26T06:12:36.574Z" hostname="chromium" tests="1" failures="0" skipped="0" time="157.799" errors="0">
-<testcase name="[@Demo] Create and Validate the new Case › should be able to create a Case with configured Subject" classname="suites\demoTest\createNewCases.spec.ts" time="157.799">
+<testsuites id="" name="" tests="3" failures="2" skipped="0" errors="0" time="353.941528">
+<testsuite name="spec\cases.spec.ts" timestamp="2025-09-04T05:31:22.815Z" hostname="chromium" tests="3" failures="2" skipped="0" time="321.164" errors="0">
+<testcase name="Case Creation › should create a new case and validate" classname="spec\cases.spec.ts" time="85.78">
 <system-out>
-<![CDATA[2025-08-26 11:43:19 [[33mwarn[39m]: [33m[Retry 1] Clicking Playwright Testing POC Link failed. Retrying...[39m
-2025-08-26 11:43:36 [[33mwarn[39m]: [33m[Retry 2] Clicking Playwright Testing POC Link failed. Retrying...[39m
-2025-08-26 11:43:53 [[33mwarn[39m]: [33m[Retry 3] Clicking Playwright Testing POC Link failed. Retrying...[39m
-2025-08-26 11:44:02 [[32minfo[39m]: [32mSuccessfully clicked on Playwright Testing POC Link[39m
-2025-08-26 11:44:02 [[32minfo[39m]: [32mNavigated to Playwright Testing POC HomePage[39m
-2025-08-26 11:44:13 [[32minfo[39m]: [32mSuccessfully clicked on Cases Menu Link[39m
-2025-08-26 11:44:22 [[32minfo[39m]: [32mSuccessfully clicked on New Case Button[39m
-2025-08-26 11:44:32 [[32minfo[39m]: [32m'Form Fill Assist' link not visible — skipping.[39m
-2025-08-26 11:44:37 [[32minfo[39m]: [32mSubject Selected as : Information[39m
-2025-08-26 11:44:41 [[32minfo[39m]: [32mSuccessfully clicked on Customer search lookup icon[39m
-2025-08-26 11:44:49 [[32minfo[39m]: [32mTotal Records are "10"[39m
-2025-08-26 11:44:49 [[32minfo[39m]: [32mSelected record's as : Contoso Pharmaceuticals (sample)[39m
-2025-08-26 11:44:51 [[32minfo[39m]: [32mOrigin option selected: Facebook[39m
-2025-08-26 11:44:51 [[32minfo[39m]: [32mNew Case Title entered as "AutoCase_ESADQQ"[39m
-2025-08-26 11:45:00 [[32minfo[39m]: [32mSuccessfully clicked on Save Button[39m
-2025-08-26 11:45:00 [[32minfo[39m]: [32mNew Case has been created successfully[39m
-2025-08-26 11:45:00 [[32minfo[39m]: [32mAppended case title "AutoCase_ESADQQ" and case number "CAS-01228-S5J9V4" to createCase.json[39m
-2025-08-26 11:45:08 [[32minfo[39m]: [32mSuccessfully clicked on Cases Menu Link[39m
-2025-08-26 11:45:18 [[32minfo[39m]: [32mFound search field using selector: [aria-label*="Filter by keyword"][39m
-2025-08-26 11:45:22 [[32minfo[39m]: [32mSearched for case: AutoCase_ESADQQ[39m
-2025-08-26 11:45:22 [[32minfo[39m]: [32mCase "AutoCase_ESADQQ" is present in the Active Cases list.[39m
+<![CDATA[🔍 Environment check: DY_USERNAME=akhilesh.shukla@mastekus.onmicrosoft.com
+🔍 Environment check: DY_URL=https://org6d780a22.crm.dynamics.com/main.aspx?appid=4c0648f5-f766-f011-bec2-000d3a36aa25
+Navigating directly to case creation form...
+Current URL after login: https://org6d780a22.crm.dynamics.com/main.aspx?appid=4c0648f5-f766-f011-bec2-000d3a36aa25
+Trying direct navigation to: https://org6d780a22.crm.dynamics.com/main.aspx?etn=incident&pagetype=entityrecord
+Direct URL result - Case Title: false, Subject: false
+Direct URL did not load case form, falling back to UI navigation...
+🔍 Debugging: Looking for navigation elements...
+🔍 Available navigation elements: []
+🎯 Trying direct URL navigation to Cases...
+Navigating directly to Cases: https://org6d780a22.crm.dynamics.com/main.aspx?etn=incident&pagetype=entitylist
+🔍 Checking if Service section needs to be expanded...
+🎯 Attempting to click Cases menu...
+⚠️ Cases navigation completed (may already be on Cases page or navigation failed)
+🔍 Looking for New Case button...
+Found 0 buttons on page
+Could not find or click New Case button
+🎯 Attempting direct URL to case creation form as fallback...
+Checking for form fill assistant...
+🎯 Starting Subject selection - click and select only...
+🔍 Trying Subject search button approach...
+🎯 Trying to select General Enquiry, Product, or Query from dropdown...
+🔍 DEBUG: Subject selection failed, checking page state...
+Found 0 elements with role="option" on page
+Found 0 elements with role="listbox" on page
+Found 0 elements with aria-expanded="true" on page
+⚠️ All subject selection strategies failed, continuing...
+⚠️ Case form might have closed, test will continue...
+🔍 Looking for customer search icon with enhanced detection...
+⚠️ Could not click customer search icon, trying alternative approaches...
+Could not select customer, continuing with test...
+⚠️ Case form might have closed after customer selection, test will continue...
+Checking for form fill assistant...
+🎯 Selecting Origin with enhanced dropdown wait...
+⚠️ Could not select origin, continuing with test...
+Entered case title: AutoCase_296237
+Entered case description
+🔍 Looking for Save button...
+Found 1 elements with selector: [aria-label="Close"]
+Found 1 elements with selector: button:has-text("Close")
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 11 elements with selector: button[aria-label*="Close"]
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 1 elements with selector: [data-testid*="close"]
+📋 Checking required fields before save:
+  ✅ [aria-label="Case Title"]: "AutoCase_296237"
+  🔍 Found Subject using alternative selector: [data-id*="subject"] input
+  ✅ [aria-label*="Subject"]: "---"
+  ✅ [aria-label="Origin"]: "---"
+Found Save button via text search: "Save"
+✅ Save button clicked successfully
+
+📋 Performing search filter validation...
+
+🔍 Validating case "AutoCase_296237" through enhanced search methods...
+Found 1 elements with selector: [aria-label="Close"]
+Found 1 elements with selector: button:has-text("Close")
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 13 elements with selector: button[aria-label*="Close"]
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 1 elements with selector: [data-testid*="close"]
+🔍 Looking for search/filter inputs...
+⚠️ Could not find or use search input field
+🔄 Trying alternative validation methods...
+✅ Found case "AutoCase_296237" in current view: [title="AutoCase_296237"]
+✅ Case "AutoCase_296237" search filter validation successful! Test completed.
 ]]>
 </system-out>
 </testcase>
-</testsuite>
-<testsuite name="suites\demoTest\editNewCases.spec.ts" timestamp="2025-08-26T06:12:36.574Z" hostname="chromium" tests="1" failures="0" skipped="0" time="78.435" errors="0">
-<testcase name="[@Demo] Edit and Update details of the Case › should be able to update the Case and verify the details" classname="suites\demoTest\editNewCases.spec.ts" time="78.435">
+<testcase name="Case Creation › should be able to edit a Case with new description and origin" classname="spec\cases.spec.ts" time="173.367">
+<failure message="cases.spec.ts:85:7 should be able to edit a Case with new description and origin" type="FAILURE">
+<![CDATA[  [chromium] › spec\cases.spec.ts:85:7 › Case Creation › should be able to edit a Case with new description and origin 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      116 |     // Perform case edit with dynamic origin selection
+      117 |     const editSuccess = await casePage.editCase(newDescription);
+    > 118 |     expect(editSuccess).toBe(true);
+          |                         ^
+      119 |
+      120 |     console.log('✅ Case edit test completed successfully!');
+      121 |   });
+        at C:\Automation\Playwright_DynamicsApp\MCP\spec\cases.spec.ts:118:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\artifacts\spec-cases-Case-Creation-s-c722e--new-description-and-origin-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\artifacts\spec-cases-Case-Creation-s-c722e--new-description-and-origin-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\artifacts\spec-cases-Case-Creation-s-c722e--new-description-and-origin-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\artifacts\spec-cases-Case-Creation-s-c722e--new-description-and-origin-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\artifacts\spec-cases-Case-Creation-s-c722e--new-description-and-origin-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
 <system-out>
-<![CDATA[2025-08-26 11:45:39 [[32minfo[39m]: [32mSuccessfully clicked on Playwright Testing POC Link[39m
-2025-08-26 11:45:39 [[32minfo[39m]: [32mNavigated to Playwright Testing POC HomePage[39m
-2025-08-26 11:45:48 [[32minfo[39m]: [32mSuccessfully clicked on Cases Menu Link[39m
-2025-08-26 11:45:51 [[32minfo[39m]: [32mPicked case title "AutoCase_DYITRW" for subject "Query"[39m
-2025-08-26 11:46:02 [[32minfo[39m]: [32mFound search field using selector: [aria-label*="Filter by keyword"][39m
-2025-08-26 11:46:06 [[32minfo[39m]: [32mSearched for case: AutoCase_DYITRW[39m
-2025-08-26 11:46:14 [[32minfo[39m]: [32mCase 'AutoCase_DYITRW' is visible and selected.[39m
-2025-08-26 11:46:30 [[32minfo[39m]: [32mCase Details have been validated successfully[39m
-2025-08-26 11:46:34 [[32minfo[39m]: [32mSubject Selected as : Default Subject[39m
-2025-08-26 11:46:35 [[32minfo[39m]: [32mEntered description: "Adding the Case Description"[39m
-2025-08-26 11:46:41 [[32minfo[39m]: [32mSuccessfully clicked on Save Button[39m
-2025-08-26 11:46:41 [[32minfo[39m]: [32mValidating updated subject: expected "Default Subject", got "Default Subject"[39m
-2025-08-26 11:46:41 [[32minfo[39m]: [32mValidating updated description: expected "Adding the Case Description", got "Adding the Case Description"[39m
+<![CDATA[🆔 Starting case edit test...
+Navigation attempt 1/3 to Dynamics 365...
+✏️ Editing case with new description and dynamically selected origin...
+📝 Target Description: "Updated case description - automated edit test"
+🔄 Origin: Will be dynamically selected (different from current)
+🔧 Starting case edit process...
+📋 Navigating to Cases for editing...
+🔍 Debugging: Looking for navigation elements...
+🔍 Available navigation elements: []
+🎯 Trying direct URL navigation to Cases...
+Navigating directly to Cases: https://org6d780a22.crm.dynamics.com/main.aspx?etn=incident&pagetype=entitylist
+🔍 Checking if Service section needs to be expanded...
+🎯 Attempting to click Cases menu...
+⚠️ Cases navigation completed (may already be on Cases page or navigation failed)
+🔍 Selecting case for editing...
+🔍 Looking for cases in My Active Cases and selecting via checkbox...
+Checkbox selector [role="grid"] [role="row"] input[type="checkbox"] failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[role="grid"] [role="row"] input[type="checkbox"]') to be visible[22m
+
+Checkbox selector [role="gridcell"] input[type="checkbox"] failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[role="gridcell"] input[type="checkbox"]') to be visible[22m
+
+Checkbox selector [data-id*="checkbox"] input failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-id*="checkbox"] input') to be visible[22m
+
+Checkbox selector .ms-DetailsList [role="gridcell"] input[type="checkbox"] failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('.ms-DetailsList [role="gridcell"] input[type="checkbox"]') to be visible[22m
+
+Checkbox selector [role="row"] [aria-label*="Select"] input failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[role="row"] [aria-label*="Select"] input') to be visible[22m
+
+Checkbox selector [role="presentation"] input[type="checkbox"] failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[role="presentation"] input[type="checkbox"]') to be visible[22m
+
+❌ No valid cases found to select via checkbox
+⚠️ No active cases found for editing, creating a new case first...
+🔍 Looking for New Case button...
+Found 14 buttons on page
+Button 0: text="" aria-label="Search"
+Button 1: text="" aria-label="Assistant"
+Button 2: text="" aria-label="Create New Record. New"
+Button 3: text="" aria-label="Advanced find"
+Button 4: text="" aria-label="Settings"
+Button 5: text="" aria-label="Help"
+Button 6: text="" aria-label="Copilot"
+Button 7: text="" aria-label="Site Map"
+Button 8: text="" aria-label="Press Enter to go back."
+Button 9: text="My Active CasesOpen popup to change view." aria-label="My Active Cases"
+Clicking New Case button: button:has-text("New")
+Found 1 elements with selector: [aria-label="Close"]
+Found 1 elements with selector: button[aria-label*="Close"]
+Found 1 elements with selector: [data-testid*="close"]
+Clicking New Case button: button[aria-label*="New"]
+Found 1 elements with selector: [aria-label="Close"]
+Found 1 elements with selector: button:has-text("Close")
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 12 elements with selector: button[aria-label*="Close"]
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 1 elements with selector: [data-testid*="close"]
+Successfully navigated to case form, found: [aria-label="Case Title"]
+Checking for form fill assistant...
+Clicking form fill assistant button: ""
+Found 1 elements with selector: [aria-label="Close"]
+Found 1 elements with selector: button:has-text("Close")
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 12 elements with selector: button[aria-label*="Close"]
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 1 elements with selector: [data-testid*="close"]
+Found 1 elements with selector: [aria-label="Cancel"]
+🎯 Starting Subject selection - click and select only...
+🔍 Trying Subject search button approach...
+🎯 Trying to select General Enquiry, Product, or Query from dropdown...
+Found subject input field: [data-id*="subject"] input
+Found 1 elements with selector: [aria-label="Close"]
+Found 1 elements with selector: button:has-text("Close")
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 12 elements with selector: button[aria-label*="Close"]
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 1 elements with selector: [data-testid*="close"]
+Trying single click to open subject dropdown...
+Trying dropdown selector: [data-list-index]
+Found 3 subject options with single click using: [data-list-index]
+data-list-index="0": "Default Subject"
+data-list-index="1": "Query"
+data-list-index="2": "Service"
+✅ Selecting subject at data-list-index="2": "Service"
+✅ Selected subject by data-list-index: Service
+✅ Subject selection completed successfully
+Found 1 elements with selector: [aria-label="Close"]
+Found 1 elements with selector: button:has-text("Close")
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 12 elements with selector: button[aria-label*="Close"]
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 1 elements with selector: [data-testid*="close"]
+🔍 Looking for customer search icon with enhanced detection...
+✅ Found customer search icon: [aria-label="Search records for Customer, Lookup field"]
+Found 1 elements with selector: [aria-label="Close"]
+Found 1 elements with selector: button:has-text("Close")
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 12 elements with selector: button[aria-label*="Close"]
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 1 elements with selector: [data-testid*="close"]
+Trying Standard Click on customer search icon...
+✅ Lookup dialog detected with selector: [aria-label*="Lookup"]
+✅ Successfully opened customer lookup with Standard Click
+Looking for Advanced link...
+Found Advanced link: a:has-text("Advanced")
+Successfully clicked Advanced link
+Looking for customer record radio buttons in advanced dialog...
+Found 0 radio buttons with selector: [role="dialog"] input[type="radio"]
+Found 0 radio buttons with selector: [role="dialog"] [role="radio"]
+Found 0 radio buttons with selector: [role="dialog"] input[name*="select"]
+Found 0 radio buttons with selector: [role="dialog"] td input[type="radio"]
+Found 0 radio buttons with selector: [role="dialog"] tr input[type="radio"]
+Found 0 radio buttons with selector: [role="dialog"] [data-id*="radio"]
+Found 0 radio buttons with selector: [role="dialog"] .ms-DetailsList input[type="radio"]
+Found 0 radio buttons with selector: [role="dialog"] .ms-List-cell input[type="radio"]
+Found 0 radio buttons with selector: [role="dialog"] .ms-DetailsRow input[type="radio"]
+Found 0 radio buttons with selector: [role="dialog"] [class*="radio"]
+Found 1 radio buttons with selector: [role="dialog"] [aria-label*="Select"]
+Clicking random radio button 1 of 1 with selector: [role="dialog"] [aria-label*="Select"]
+Radio button clicked but not checked, trying next selector...
+Found 1 radio buttons with selector: [role="dialog"] input[class*="ms-"]
+Clicking random radio button 1 of 1 with selector: [role="dialog"] input[class*="ms-"]
+Radio button clicked but not checked, trying next selector...
+Found 0 radio buttons with selector: input[type="radio"]:visible
+Found 0 radio buttons with selector: [role="radio"]:visible
+Found 0 radio buttons with selector: [role="dialog"] .ms-DetailsRow-cell input
+Found 0 radio buttons with selector: [role="dialog"] .ms-List-itemCell input
+Found 0 radio buttons with selector: [role="dialog"] tbody input[type="radio"]
+Found 0 radio buttons with selector: .ms-Dialog input[type="radio"]
+Found 0 radio buttons with selector: [data-automation-id*="radio"]
+Found 0 radio buttons with selector: [role="dialog"] [aria-checked]
+No radio button found or selected, trying direct record selection...
+Trying customer record selector: [role="dialog"] [role="row"] [role="gridcell"]:first-child
+Found 10 elements with selector: [role="dialog"] [role="row"] [role="gridcell"]:first-child
+Attempting to click random customer record 1 of 10
+Successfully selected random customer record 1 with selector: [role="dialog"] [role="row"] [role="gridcell"]:first-child
+Attempting to click Done button after record selection...
+Found Done/Add/Select button: button:has-text("Done")
+Successfully completed customer selection with Done/Add/Select button
+Checking for form fill assistant...
+Found 1 elements with selector: [aria-label="Close"]
+Found 1 elements with selector: button:has-text("Close")
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 13 elements with selector: button[aria-label*="Close"]
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 1 elements with selector: [data-testid*="close"]
+🎯 Selecting Origin with enhanced dropdown wait...
+Found origin field: [aria-label="Origin"]
+Found 1 elements with selector: [aria-label="Close"]
+Found 1 elements with selector: button:has-text("Close")
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 13 elements with selector: button[aria-label*="Close"]
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 1 elements with selector: [data-testid*="close"]
+Clicking origin field to open dropdown...
+Waiting for origin dropdown to display...
+Found 7 origin options with selector: [role="listbox"] [role="option"]
+Checking origin option: "--Select--"
+Checking origin option: "Phone"
+Checking origin option: "Email"
+Checking origin option: "Web"
+Checking origin option: "Facebook"
+Checking origin option: "Twitter"
+Checking origin option: "IoT"
+✅ Selected origin option: Facebook
+✅ Origin selection completed successfully
+Entered case title: AutoCase_77545
+Entered case description
+🔍 Looking for Save button...
+Found 1 elements with selector: [aria-label="Close"]
+Found 1 elements with selector: button:has-text("Close")
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 14 elements with selector: button[aria-label*="Close"]
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 1 elements with selector: [data-testid*="close"]
+📋 Checking required fields before save:
+  ✅ [aria-label="Case Title"]: "AutoCase_77545"
+  🔍 Found Subject using alternative selector: [data-id*="subject"] input
+  ✅ [aria-label*="Subject"]: "Service"
+  ✅ [aria-label="Origin"]: "Facebook"
+Found Save button via text search: "Save"
+✅ Save button clicked successfully
+Found 1 elements with selector: [aria-label="Close"]
+Found 1 elements with selector: button:has-text("Close")
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 15 elements with selector: button[aria-label*="Close"]
+Skipping "Save & Close" button - should only be used after all fields are filled: "Save & Close"
+Found 1 elements with selector: [data-testid*="close"]
+🔍 Debugging: Looking for navigation elements...
+🔍 Available navigation elements: []
+🎯 Trying direct URL navigation to Cases...
+Navigating directly to Cases: https://org6d780a22.crm.dynamics.com/main.aspx?etn=incident&pagetype=entitylist
+🔍 Checking if Service section needs to be expanded...
+🎯 Attempting to click Cases menu...
+⚠️ Cases navigation completed (may already be on Cases page or navigation failed)
+🔍 Looking for cases in My Active Cases and selecting via checkbox...
+Checkbox selector [role="grid"] [role="row"] input[type="checkbox"] failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[role="grid"] [role="row"] input[type="checkbox"]') to be visible[22m
+
+Checkbox selector [role="gridcell"] input[type="checkbox"] failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[role="gridcell"] input[type="checkbox"]') to be visible[22m
+
+Checkbox selector [data-id*="checkbox"] input failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-id*="checkbox"] input') to be visible[22m
+
+Checkbox selector .ms-DetailsList [role="gridcell"] input[type="checkbox"] failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('.ms-DetailsList [role="gridcell"] input[type="checkbox"]') to be visible[22m
+
+Checkbox selector [role="row"] [aria-label*="Select"] input failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[role="row"] [aria-label*="Select"] input') to be visible[22m
+
+Checkbox selector [role="presentation"] input[type="checkbox"] failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[role="presentation"] input[type="checkbox"]') to be visible[22m
+[2m    14 × locator resolved to 30 elements. Proceeding with the first one: <input ref="eInput" tabindex="-1" type="checkbox" id="ag-24-input" class="ag-input-field-input ag-checkbox-input" aria-label="Press Space to toggle all rows selection (unchecked)"/>[22m
+
+❌ No valid cases found to select via checkbox
+❌ Still no active cases found after creating new case
+
+[[ATTACHMENT|spec-cases-Case-Creation-s-c722e--new-description-and-origin-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|spec-cases-Case-Creation-s-c722e--new-description-and-origin-chromium\video.webm]]
+
+[[ATTACHMENT|spec-cases-Case-Creation-s-c722e--new-description-and-origin-chromium\error-context.md]]
+
+[[ATTACHMENT|spec-cases-Case-Creation-s-c722e--new-description-and-origin-chromium\trace.zip]]
 ]]>
 </system-out>
 </testcase>
-</testsuite>
-<testsuite name="suites\demoTest\resolveNewCases.spec.ts" timestamp="2025-08-26T06:12:36.574Z" hostname="chromium" tests="1" failures="0" skipped="0" time="107.72" errors="0">
-<testcase name="[@Demo] Select and Resolve the Case › should be able to resolve the Case with configured Subject" classname="suites\demoTest\resolveNewCases.spec.ts" time="107.72">
+<testcase name="Case Creation › should be able to resolve the Case with configured Subject" classname="spec\cases.spec.ts" time="62.017">
+<failure message="cases.spec.ts:123:7 should be able to resolve the Case with configured Subject" type="FAILURE">
+<![CDATA[  [chromium] › spec\cases.spec.ts:123:7 › Case Creation › should be able to resolve the Case with configured Subject 
+
+    Error: ❌ No active cases found to resolve. Please ensure there are cases in "My Active Cases" view.
+
+      179 |
+      180 |     if (!caseTitle) {
+    > 181 |       throw new Error('❌ No active cases found to resolve. Please ensure there are cases in "My Active Cases" view.');
+          |             ^
+      182 |     }
+      183 |
+      184 |     console.log(`📂 Selected case: ${caseTitle}`);
+        at C:\Automation\Playwright_DynamicsApp\MCP\spec\cases.spec.ts:181:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\artifacts\spec-cases-Case-Creation-s-ef8db-ase-with-configured-Subject-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\artifacts\spec-cases-Case-Creation-s-ef8db-ase-with-configured-Subject-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\artifacts\spec-cases-Case-Creation-s-ef8db-ase-with-configured-Subject-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\artifacts\spec-cases-Case-Creation-s-ef8db-ase-with-configured-Subject-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\artifacts\spec-cases-Case-Creation-s-ef8db-ase-with-configured-Subject-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
 <system-out>
-<![CDATA[2025-08-26 11:47:00 [[32minfo[39m]: [32mSuccessfully clicked on Playwright Testing POC Link[39m
-2025-08-26 11:47:00 [[32minfo[39m]: [32mNavigated to Playwright Testing POC HomePage[39m
-2025-08-26 11:47:09 [[32minfo[39m]: [32mSuccessfully clicked on Cases Menu Link[39m
-2025-08-26 11:47:12 [[32minfo[39m]: [32mPicked case title "AutoCase_ESADQQ" for subject "Query"[39m
-2025-08-26 11:47:22 [[32minfo[39m]: [32mFound search field using selector: [aria-label*="Filter by keyword"][39m
-2025-08-26 11:47:26 [[32minfo[39m]: [32mSearched for case: AutoCase_ESADQQ[39m
-2025-08-26 11:47:34 [[32minfo[39m]: [32mCase 'AutoCase_ESADQQ' is visible and selected.[39m
-2025-08-26 11:47:51 [[33mwarn[39m]: [33mNo matching case found for caseTitle: 'AutoCase_ESADQQ'[39m
-2025-08-26 11:47:51 [[32minfo[39m]: [32mCase Details have been validated successfully[39m
-2025-08-26 11:47:54 [[32minfo[39m]: [32mSuccessfully clicked on Resolve Case Button[39m
-2025-08-26 11:47:58 [[32minfo[39m]: [32mSuccessfully clicked on Resolve Button in PopUp[39m
-2025-08-26 11:48:05 [[32minfo[39m]: [32mSuccessfully Resolved the Case[39m
-2025-08-26 11:48:05 [[32minfo[39m]: [32mDeleted case "AutoCase_ESADQQ" from createCase.json[39m
-2025-08-26 11:48:14 [[32minfo[39m]: [32mSuccessfully clicked on Cases Menu Link[39m
-2025-08-26 11:48:25 [[32minfo[39m]: [32mFound search field using selector: [aria-label*="Filter by keyword"][39m
-2025-08-26 11:48:29 [[32minfo[39m]: [32mSearched for case: AutoCase_ESADQQ[39m
-2025-08-26 11:48:29 [[32minfo[39m]: [32mCase "AutoCase_ESADQQ" is NOT present in the Active Cases list.[39m
+<![CDATA[Navigation attempt 1/3 to Dynamics 365...
+📋 Navigating to Cases...
+🔍 Debugging: Looking for navigation elements...
+🔍 Available navigation elements: []
+🎯 Trying direct URL navigation to Cases...
+Navigating directly to Cases: https://org6d780a22.crm.dynamics.com/main.aspx?etn=incident&pagetype=entitylist
+🔍 Checking if Service section needs to be expanded...
+🎯 Attempting to click Cases menu...
+⚠️ Cases navigation completed (may already be on Cases page or navigation failed)
+🔍 Looking for existing cases in My Active Cases table...
+⚠️ Not on My Active Cases view, trying to navigate...
+🔍 Selecting a case via checkbox from My Active Cases table...
+🔍 Looking for cases in My Active Cases and selecting via checkbox...
+Checkbox selector [role="grid"] [role="row"] input[type="checkbox"] failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[role="grid"] [role="row"] input[type="checkbox"]') to be visible[22m
+
+Checkbox selector [role="gridcell"] input[type="checkbox"] failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[role="gridcell"] input[type="checkbox"]') to be visible[22m
+
+Checkbox selector [data-id*="checkbox"] input failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-id*="checkbox"] input') to be visible[22m
+
+Checkbox selector .ms-DetailsList [role="gridcell"] input[type="checkbox"] failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('.ms-DetailsList [role="gridcell"] input[type="checkbox"]') to be visible[22m
+
+Checkbox selector [role="row"] [aria-label*="Select"] input failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[role="row"] [aria-label*="Select"] input') to be visible[22m
+
+Checkbox selector [role="presentation"] input[type="checkbox"] failed: page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('[role="presentation"] input[type="checkbox"]') to be visible[22m
+[2m    15 × locator resolved to 30 elements. Proceeding with the first one: <input ref="eInput" tabindex="-1" type="checkbox" id="ag-16-input" class="ag-input-field-input ag-checkbox-input" aria-label="Press Space to toggle all rows selection (unchecked)"/>[22m
+
+❌ No valid cases found to select via checkbox
+
+[[ATTACHMENT|spec-cases-Case-Creation-s-ef8db-ase-with-configured-Subject-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|spec-cases-Case-Creation-s-ef8db-ase-with-configured-Subject-chromium\video.webm]]
+
+[[ATTACHMENT|spec-cases-Case-Creation-s-ef8db-ase-with-configured-Subject-chromium\error-context.md]]
+
+[[ATTACHMENT|spec-cases-Case-Creation-s-ef8db-ase-with-configured-Subject-chromium\trace.zip]]
 ]]>
 </system-out>
 </testcase>

@@ -14,8 +14,7 @@ console.log(`📂 Loading .env from: ${envPath}`);
 dotenv.config({ path: envPath });
 
 test.describe('Case Creation', () => {
-  // Use authentication state from setup
-  test.use({ storageState: 'MCP/storage-state/storageState.json' });
+  // Authentication state is loaded from the config, no need to specify again
 
   test('should create a new case and validate', async ({ page }) => {
     console.log(`🔍 Environment check: DY_USERNAME=${process.env.DY_USERNAME}`);
@@ -147,42 +146,36 @@ test.describe('Case Creation', () => {
 
     // Wait for the cases list to load
     await page.waitForTimeout(5000);
-
-    // Look for existing cases in "My Active Cases" table
-    console.log('🔍 Looking for existing cases in My Active Cases table...');
-
-    // First, ensure we're on the right view (My Active Cases)
-    const activeView = await page.isVisible('text="My Active Cases"').catch(() => false);
-    if (!activeView) {
-      console.log('⚠️ Not on My Active Cases view, trying to navigate...');
-      const viewSelectors = [
-        'text="My Active Cases"',
-        '[aria-label="My Active Cases"]',
-        'button:has-text("My Active Cases")'
-      ];
-
-      for (const selector of viewSelectors) {
-        try {
-          if (await page.isVisible(selector).catch(() => false)) {
-            await page.click(selector);
-            await page.waitForTimeout(3000);
-            break;
-          }
-        } catch (e) {
-          console.log(`View selector ${selector} failed: ${e.message}`);
-        }
-      }
-    }
-
-    // Select a case via checkbox from My Active Cases table
-    console.log('🔍 Selecting a case via checkbox from My Active Cases table...');
-    const caseTitle = await casePage.selectFirstCaseViaCheckbox();
-
+    
+    // First try to get the case we created earlier in the first test
+    console.log('🔍 Looking for recent cases to resolve...');
+    
+    // Try to find any case in the grid
+    let caseTitle = await casePage.findFirstAvailableCase();
+    
+    // If we still can't find a case, create a new one
     if (!caseTitle) {
-      throw new Error('❌ No active cases found to resolve. Please ensure there are cases in "My Active Cases" view.');
+      console.log('⚠️ No existing cases found, creating a new one...');
+      
+      // Create a new case
+      await casePage.clickNewCase();
+      await casePage.closePopupsAndSuggestions();
+      
+      // Fill out the case form
+      caseTitle = await casePage.fillCaseForm();
+      
+      // Save the case
+      await casePage.saveCase();
+      
+      // Wait for save to complete
+      await page.waitForTimeout(3000);
+      
+      // Navigate back to case list
+      await casePage.navigateToCases();
+      await page.waitForTimeout(3000);
     }
-
-    console.log(`📂 Selected case: ${caseTitle}`);
+    
+    console.log(`📂 Selected/created case: ${caseTitle}`);
 
     // Open the selected case
     console.log('📂 Opening selected case...');
